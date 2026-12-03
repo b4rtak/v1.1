@@ -37,6 +37,8 @@ Paleidus programą reikia pasirinkti konteinerį: 1 - vector, 2 - list. Tada ats
 
 7 - struct ir class tyrimas: vector, 3 strategija, failai gen100000.txt ir gen1000000.txt.
 
+8 – Rule of three demonstracija (kopijavimo konstruktorius, priskyrimo operatorius, destruktorius)
+
 0 - baigti.
 
 ## Failai
@@ -259,3 +261,57 @@ struct -O2:
 struct -O3:
 
 ![struct -O3](img/struct-03.png)
+
+
+## v1.2
+
+Šioje versijoje `Studentas` klasei realizavau visus „Rule of three“ metodus ir perdengiau įvesties (`>>`) bei išvesties (`<<`) operatorius.
+
+### Rule of three
+
+Klasėje yra visi trys metodai. Jei klasėje aprašytas bent vienas iš jų, reikia aprašyti ir kitus du.
+
+| Metodas | Kada iškviečiamas | Ką daro |
+|---|---|---|
+| Kopijavimo konstruktorius `Studentas(const Studentas&)` | `Studentas b(a);` | Sukuria naują objektą, kuris yra `a` kopija |
+| Priskyrimo operatorius `operator=` | `c = a;` | Nukopijuoja `a` duomenis į jau sukurtą `c`, patikrina, ar nekopijuojama į save (`this != &kitas`) |
+| Destruktorius `~Studentas()` | Kai objektas sunaikinamas (pvz. baigiasi blokas) | Išvalo namų darbų vektorių |
+
+Meniu punkte **8** sukuriamas studentas `a`, tada `b` (kopijavimo konstruktoriumi) ir `c` (priskyrimu). Visi trys turi tuos pačius duomenis, bet skirtingus adresus atmintyje, vadinasi, tai atskiros kopijos.
+
+![Rule of three](img/v12-rule3.png)
+
+### Įvesties operatorius `>>`
+
+`operator>>` nuskaito vieną eilutę formatu:
+```
+Vardas Pavarde nd1 nd2 ... ndN egzaminas
+```
+Paskutinis skaičius visada yra egzaminas, o visi kiti yra namų darbai. Nuskaičius iš karto apskaičiuojami galutiniai balai.
+
+Tas pats operatorius naudojamas visiems trims įvesties būdams:
+
+| Įvesties būdas | Meniu | Kaip veikia |
+|---|---|---|
+| Rankinis | 1 | Vartotojas įveda visą eilutę, ji nuskaitoma su `cin >> s` |
+| Automatinis | 2 | Įvedamas tik vardas ir pavardė, programa prideda atsitiktinius pažymius ir eilutę nuskaito su `istringstream >> s` |
+| Iš failo | 4 | Failas skaitomas eilutė po eilutės su `while (in >> s)` |
+
+### Išvesties operatorius `<<`
+
+`operator<<` išveda studento pavardę, vardą ir galutinius balus (pagal vidurkį ir medianą) lygiais stulpeliais. Kadangi jis rašo į bet kokį `ostream`, ta pati funkcija tinka ir ekranui, ir failui:
+
+| Išvesties būdas | Kada | Kaip veikia |
+|---|---|---|
+| Į ekraną | Meniu 3, kai studentų ≤ 50 | `cout << s` |
+| Į failą | Meniu 3, kai studentų > 50, ir spartos testuose | `ofstream f; f << s` |
+
+Įvestis ranka bei automatiškai ir išvestis į ekraną:
+
+![Ekranas](img/v12-ekranas.png)
+
+Įvestis iš failo ir išvestis į failą:
+
+![Failas](img/v12-failas.png)
+
+![Rezultatų failas](img/v12-rezultatai.png)◊
