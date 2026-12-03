@@ -39,6 +39,8 @@ Paleidus programą reikia pasirinkti konteinerį: 1 - vector, 2 - list. Tada ats
 
 8 – Rule of three demonstracija (kopijavimo konstruktorius, priskyrimo operatorius, destruktorius)
 
+9 – Abstrakčios klasės Zmogus demonstracija
+
 0 - baigti.
 
 ## Failai
@@ -315,3 +317,56 @@ Tas pats operatorius naudojamas visiems trims įvesties būdams:
 ![Failas](img/v12-failas.png)
 
 ![Rezultatų failas](img/v12-rezultatai.png)◊
+
+
+## v1.5
+
+Šioje versijoje vietoj vienos `Studentas` klasės padariau dvi: bazinę abstrakčią klasę `Zmogus` ir iš jos išvestinę klasę `Studentas`.
+
+### Klasės
+
+| Klasė | Failas | Kas joje yra |
+|---|---|---|
+| `Zmogus` (bazinė, abstrakti) | `zmogus.h` | Vardas, pavardė (`protected`), jų getteriai, virtualus destruktorius ir grynai virtuali funkcija `spausdinti()` |
+| `Studentas` (išvestinė) | `studentas.h`, `studentas.cpp` | Namų darbai, egzaminas, galutiniai balai, Rule of three metodai, `>>` ir `<<` operatoriai, `spausdinti()` realizacija |
+
+```cpp
+class Zmogus {
+protected:
+    string vardas_;
+    string pavarde_;
+public:
+    ...
+    virtual ~Zmogus() {}
+    virtual void spausdinti(ostream& out) const = 0;
+};
+
+class Studentas : public Zmogus { ... };
+```
+
+### Kodėl Zmogus abstrakti
+
+`Zmogus` klasėje yra grynai virtuali funkcija `spausdinti(...) = 0`. Kol klasėje yra bent viena tokia funkcija, jos objekto sukurti negalima. `Studentas` šią funkciją realizuoja (`override`), todėl studentų objektus kurti galima.
+
+Jei `main.cpp` meniu 9 dalyje atkomentuojama eilutė `Zmogus z;`, programa nesikompiliuoja:
+
+![Klaida](img/v15-klaida.png)
+
+Meniu 9 sukuriamas studentas, o jis išvedamas per `Zmogus` nuorodą (`Zmogus& zm = s; zm.spausdinti(cout);`). Kadangi funkcija virtuali, iškviečiama `Studentas` versija:
+
+![Meniu 9](img/v15-meniu9.png)
+
+### Rule of three po paveldėjimo
+
+| Metodas | Kas pasikeitė |
+|---|---|
+| Konstruktoriai | Vardas ir pavardė perduodami bazinei klasei: `Zmogus(vardas, pavarde)` |
+| Kopijavimo konstruktorius | Zmogaus dalis nukopijuojama per `Zmogus(kitas)` |
+| Priskyrimo operatorius | Zmogaus dalis priskiriama per `Zmogus::operator=(kitas)` |
+| Destruktorius | Pirmiausia `~Studentas()`, tada automatiškai `~Zmogus()` |
+
+### Programos veikimas
+
+Programa veikia taip pat kaip v1.2: įvestis ranka, automatiškai ir iš failo, išvestis į ekraną ir į failą, visi meniu punktai išliko. Pasikeitė tik klasių struktūra.
+
+![Veikimas](img/v15-veikia.png)
