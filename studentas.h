@@ -5,37 +5,35 @@
 #include <random>
 #include <algorithm>
 #include <iostream>
+#include "zmogus.h"
 
 using namespace std;
 
-class Studentas
+class Studentas : public Zmogus
 {
 private:
-    string vardas_;
-    string pavarde_;
-    vector<int> nd_; // nd rez
+    vector<int> nd_;
     int egzaminas_;
     double galVid_;
     double galMed_;
     void skaiciuoti();
 
 public:
-    Studentas(); // numat konstr
-    Studentas(const string &vardas, const string &pavarde,
-              const vector<int> &nd, int egzaminas); // konstr su par
-    Studentas(const Studentas &kitas);               // kopijavimo konstruktorius
-    Studentas &operator=(const Studentas &kitas);    // kopijavimo priskyrimas
-    ~Studentas();                                    // destruktorius
+    Studentas();
+    Studentas(const string &vardas, const string &pavarde, const vector<int> &nd, int egzaminas);
+    Studentas(const Studentas &kitas);
+    Studentas &operator=(const Studentas &kitas);
+    ~Studentas();
 
-    const string &vardas() const { return vardas_; }
-    const string &pavarde() const { return pavarde_; }
+    void spausdinti(ostream &out) const override;
+
     const vector<int> &nd() const { return nd_; }
     int egzaminas() const { return egzaminas_; }
     double galVid() const { return galVid_; }
     double galMed() const { return galMed_; }
-    
-    friend istream& operator>>(istream& in, Studentas& s);
-    friend ostream& operator<<(ostream& out, const Studentas& s);
+
+    friend istream &operator>>(istream &in, Studentas &s);
+    friend ostream &operator<<(ostream &out, const Studentas &s);
 };
 
 double vidurkis(const vector<int> &v);

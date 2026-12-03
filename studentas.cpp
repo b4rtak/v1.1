@@ -28,24 +28,23 @@ double mediana(vector<int> v)
     return v[n / 2];
 }
 
-Studentas::Studentas() : egzaminas_(0), galVid_(0), galMed_(0) {}
+Studentas::Studentas() : Zmogus(), egzaminas_(0), galVid_(0), galMed_(0) {}
 Studentas::Studentas(const string &vardas, const string &pavarde,
                      const vector<int> &nd, int egzaminas)
-    : vardas_(vardas), pavarde_(pavarde), nd_(nd), egzaminas_(egzaminas)
+    : Zmogus(vardas, pavarde), nd_(nd), egzaminas_(egzaminas)
 {
     skaiciuoti();
 }
 
 Studentas::Studentas(const Studentas &kitas)
-    : vardas_(kitas.vardas_), pavarde_(kitas.pavarde_), nd_(kitas.nd_),
+    : Zmogus(kitas), nd_(kitas.nd_),
       egzaminas_(kitas.egzaminas_), galVid_(kitas.galVid_), galMed_(kitas.galMed_) {}
 
 Studentas &Studentas::operator=(const Studentas &kitas)
 {
     if (this != &kitas)
     {
-        vardas_ = kitas.vardas_;
-        pavarde_ = kitas.pavarde_;
+        Zmogus::operator=(kitas);
         nd_ = kitas.nd_;
         egzaminas_ = kitas.egzaminas_;
         galVid_ = kitas.galVid_;
@@ -88,12 +87,17 @@ istream &operator>>(istream &in, Studentas &s)
     return in;
 }
 
-ostream &operator<<(ostream &out, const Studentas &s)
+void Studentas::spausdinti(ostream &out) const
 {
     char eil[100];
     snprintf(eil, sizeof(eil), "%-20s%-20s%-20.2f%.2f",
-             s.pavarde_.c_str(), s.vardas_.c_str(), s.galVid_, s.galMed_);
+             pavarde_.c_str(), vardas_.c_str(), galVid_, galMed_);
     out << eil;
+}
+
+ostream &operator<<(ostream &out, const Studentas &s)
+{
+    s.spausdinti(out);
     return out;
 }
 
