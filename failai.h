@@ -21,21 +21,12 @@ bool skaitytiFaila(const string &failas, Konteineris &studentai)
         return false;
     }
     string eil;
-    getline(in, eil);
-    while (getline(in, eil))
+    getline(in, eil); // praleidziama antraste
+    Studentas s;
+    while (in >> s)
     {
-        istringstream ss(eil);
-        string vardas, pavarde;
-        vector<int> nd;
-        ss >> vardas >> pavarde;
-        int x;
-        while (ss >> x)
-            nd.push_back(x);
-        if (nd.empty())
-            continue;
-        int egzaminas = nd.back();
-        nd.pop_back();
-        studentai.push_back(Studentas(vardas, pavarde, nd, egzaminas));
+        if (!s.vardas().empty())
+            studentai.push_back(s);
     }
     in.close();
     return true;
@@ -48,13 +39,8 @@ void spausdinti(const Konteineris &studentai, ostream &out)
         << setw(20) << "Galutinis (Vid.)" << "Galutinis (Med.)\n";
     out << string(76, '-') << "\n"
         << fixed << setprecision(2);
-    char eil[100];
     for (const auto &s : studentai)
-    {
-        snprintf(eil, sizeof(eil), "%-20s%-20s%-20.2f%.2f\n",
-                 s.pavarde().c_str(), s.vardas().c_str(), s.galVid(), s.galMed());
-        out << eil;
-    }
+        out << s << "\n";
 }
 
 template <typename Konteineris>
