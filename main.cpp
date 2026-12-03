@@ -23,7 +23,7 @@ void meniu(Konteineris &studentai, mt19937 &gen)
         cout << "\n1 - Ivesti studenta ranka\n2 - Generuoti pazymius atsitiktinai\n"
              << "3 - Rodyti rezultatus\n4 - Skaityti is failo\n"
              << "5 - Sugeneruoti 5 failus\n6 - Testuoti sparta (vector ir list)\n"
-             << "7 - Struct ir class tyrimas (vector, 3 strategija)\n8 - Rule of three demonstracija\n0 - Baigti\nPasirinkimas: ";
+             << "7 - Struct ir class tyrimas (vector, 3 strategija)\n8 - Rule of three demonstracija\n9 - Abstrakti klase Zmogus\n0 - Baigti\nPasirinkimas: ";
         int pas;
         if (!(cin >> pas))
         {
@@ -102,6 +102,16 @@ void meniu(Konteineris &studentai, mt19937 &gen)
             cout << "b: " << b << "  adresas " << &b << "\n";
             cout << "c: " << c << "  adresas " << &c << "\n";
             cout << "Bloko pabaigoje a, b ir c sunaikinami destruktoriumi\n";
+        }
+        else if (pas == 9)
+        {
+            // Zmogus z;   // KLAIDA: negalima sukurti abstrakcios klases objekto
+            Studentas s;
+            istringstream ss("Ona Onaite 10 9 8 9");
+            ss >> s;
+            Zmogus &zm = s;      // Zmogaus nuoroda i Studenta
+            zm.spausdinti(cout); // kvieciamas Studentas::spausdinti
+            cout << "\nZmogus yra abstrakti klase, jos objekto sukurti negalima\n";
         }
         else
             cout << "Tokio pasirinkimo nera!\n";
