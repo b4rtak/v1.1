@@ -57,7 +57,7 @@ Studentas &Studentas::operator=(const Studentas &kitas)
 Studentas::~Studentas()
 {
     nd_.clear();
-}   
+}
 
 void Studentas::skaiciuoti()
 {
@@ -65,9 +65,11 @@ void Studentas::skaiciuoti()
     galMed_ = 0.4 * mediana(nd_) + 0.6 * egzaminas_;
 }
 
-istream& operator>>(istream& in, Studentas& s) {
+istream &operator>>(istream &in, Studentas &s)
+{
     string eil;
-    if (!getline(in, eil)) return in;
+    if (!getline(in, eil))
+        return in;
     istringstream ss(eil);
     s.vardas_ = "";
     s.pavarde_ = "";
@@ -75,16 +77,19 @@ istream& operator>>(istream& in, Studentas& s) {
     s.egzaminas_ = 0;
     ss >> s.vardas_ >> s.pavarde_;
     int x;
-    while (ss >> x) s.nd_.push_back(x);
-    if (!s.nd_.empty()) {
-        s.egzaminas_ = s.nd_.back();   // paskutinis skaicius - egzaminas
+    while (ss >> x)
+        s.nd_.push_back(x);
+    if (!s.nd_.empty())
+    {
+        s.egzaminas_ = s.nd_.back(); // paskutinis skaicius - egzaminas
         s.nd_.pop_back();
     }
     s.skaiciuoti();
     return in;
 }
 
-ostream& operator<<(ostream& out, const Studentas& s) {
+ostream &operator<<(ostream &out, const Studentas &s)
+{
     char eil[100];
     snprintf(eil, sizeof(eil), "%-20s%-20s%-20.2f%.2f",
              s.pavarde_.c_str(), s.vardas_.c_str(), s.galVid_, s.galMed_);
@@ -94,46 +99,27 @@ ostream& operator<<(ostream& out, const Studentas& s) {
 
 Studentas ivestiStudenta(bool generuoti, mt19937 &gen)
 {
-    string vardas, pavarde;
-    vector<int> nd;
-    int egzaminas;
-    cout << "Vardas: ";
-    cin >> vardas;
-    cout << "Pavarde: ";
-    cin >> pavarde;
+    Studentas s;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     if (generuoti)
     {
+        string vardas, pavarde;
+        cout << "Vardas ir pavarde: ";
+        cin >> vardas >> pavarde;
         uniform_int_distribution<int> balas(1, 10);
+        string eil = vardas + " " + pavarde;
         int n = balas(gen);
-        for (int i = 0; i < n; i++)
-            nd.push_back(balas(gen));
-        egzaminas = balas(gen);
+        for (int i = 0; i <= n; i++)
+            eil += " " + to_string(balas(gen)); // n nd + egzaminas
+        istringstream ss(eil);
+        ss >> s;
     }
     else
     {
-        cout << "ND rezultatai (po viena eiluteje, baigti - tuscia eilute):\n";
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        string eil;
-        while (getline(cin, eil) && !eil.empty())
-        {
-            try
-            {
-                nd.push_back(stoi(eil));
-            }
-            catch (...)
-            {
-                cout << "Netinkamas skaicius, praleidziama\n";
-            }
-        }
-        cout << "Egzamino rezultatas: ";
-        while (!(cin >> egzaminas))
-        {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Iveskite skaiciu: ";
-        }
+        cout << "Iveskite viena eilute: vardas pavarde nd1 nd2 ... egzaminas\n";
+        cin >> s;
     }
-    return Studentas(vardas, pavarde, nd, egzaminas);
+    return s;
 }
 
 bool pagalPavarde(const Studentas &a, const Studentas &b) { return a.pavarde() < b.pavarde(); }
