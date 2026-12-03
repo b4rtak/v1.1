@@ -2,6 +2,8 @@
 #include <iostream>
 #include <algorithm>
 #include <limits>
+#include <sstream>
+#include <cstdio>
 
 using namespace std;
 
@@ -61,6 +63,33 @@ void Studentas::skaiciuoti()
 {
     galVid_ = 0.4 * vidurkis(nd_) + 0.6 * egzaminas_;
     galMed_ = 0.4 * mediana(nd_) + 0.6 * egzaminas_;
+}
+
+istream& operator>>(istream& in, Studentas& s) {
+    string eil;
+    if (!getline(in, eil)) return in;
+    istringstream ss(eil);
+    s.vardas_ = "";
+    s.pavarde_ = "";
+    s.nd_.clear();
+    s.egzaminas_ = 0;
+    ss >> s.vardas_ >> s.pavarde_;
+    int x;
+    while (ss >> x) s.nd_.push_back(x);
+    if (!s.nd_.empty()) {
+        s.egzaminas_ = s.nd_.back();   // paskutinis skaicius - egzaminas
+        s.nd_.pop_back();
+    }
+    s.skaiciuoti();
+    return in;
+}
+
+ostream& operator<<(ostream& out, const Studentas& s) {
+    char eil[100];
+    snprintf(eil, sizeof(eil), "%-20s%-20s%-20.2f%.2f",
+             s.pavarde_.c_str(), s.vardas_.c_str(), s.galVid_, s.galMed_);
+    out << eil;
+    return out;
 }
 
 Studentas ivestiStudenta(bool generuoti, mt19937 &gen)
