@@ -4,6 +4,7 @@
 #include <list>
 #include <random>
 #include <algorithm>
+#include <iostream>
 
 using namespace std;
 
@@ -32,6 +33,9 @@ public:
     int egzaminas() const { return egzaminas_; }
     double galVid() const { return galVid_; }
     double galMed() const { return galMed_; }
+    
+    friend istream& operator>>(istream& in, Studentas& s);
+    friend ostream& operator<<(ostream& out, const Studentas& s);
 };
 
 double vidurkis(const vector<int> &v);
