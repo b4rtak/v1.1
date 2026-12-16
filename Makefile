@@ -7,3 +7,8 @@ programa: main.cpp studentas.cpp failai.cpp studentas.h failai.h zmogus.h
 
 clean:
 	rm -f programa vargsiukai.txt kietiakiai.txt rezultatai.txt
+
+DOXYGEN = /Applications/Doxygen.app/Contents/Resources/doxygen
+
+doc:
+	$(DOXYGEN) Doxyfile
