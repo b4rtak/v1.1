@@ -19,6 +19,18 @@ Windows'e, jei make neįdiegtas, galima kompiliuoti tiesiogiai:
     g++ -O2 main.cpp studentas.cpp failai.cpp -o programa
     .\programa
 
+
+    Unit testų paleidimas:
+```bash
+make test
+```
+
+Dokumentacijos sugeneravimas (reikia įdiegto Doxygen):
+```bash
+make doc
+```
+Sugeneruota dokumentacija yra aplanke `doxygen/html`, ją galima atsidaryti per `doxygen/html/index.html`.
+
 ## Naudojimas
 
 Paleidus programą reikia pasirinkti konteinerį: 1 - vector, 2 - list. Tada atsiranda meniu:
@@ -370,3 +382,45 @@ Meniu 9 sukuriamas studentas, o jis išvedamas per `Zmogus` nuorodą (`Zmogus& z
 Programa veikia taip pat kaip v1.2: įvestis ranka, automatiškai ir iš failo, išvestis į ekraną ir į failą, visi meniu punktai išliko. Pasikeitė tik klasių struktūra.
 
 ![Veikimas](img/v15-veikia.png)
+
+
+
+
+## v2.0
+
+Galutinė versija. Pridėjau Doxygen dokumentaciją ir unit testus.
+
+### Dokumentacija
+
+Dokumentaciją sugeneravau su Doxygen. Klasėms `Zmogus` ir `Studentas` prirašiau komentarus su `///` ir `@brief`, o nustatymai yra faile `Doxyfile`. HTML dokumentacija įkelta į repozitoriją, į aplanką `doxygen/html`.
+
+| Failas / aplankas | Paskirtis |
+|---|---|
+| `Doxyfile` | Doxygen nustatymai (projekto pavadinimas, kalba, kur dėti rezultatą) |
+| `doxygen/html` | Sugeneruota HTML dokumentacija |
+| `doxygen/html/index.html` | Dokumentacijos pradžios puslapis |
+
+Studentas klasės puslapis su paveldėjimo diagrama:
+
+![Doxygen](img/v20-doxygen.png)
+
+### Unit testai
+
+Testams naudojau **doctest** framework'ą. Jį sudaro vienas failas `doctest.h`, todėl nieko papildomai diegti nereikia. Testai yra faile `testai.cpp`, o paleidžiami su `make test`.
+
+| Testas | Ką tikrina |
+|---|---|
+| Vidurkis | `vidurkis({8, 9, 10})` lygu 9, tuščio vektoriaus vidurkis lygus 0 |
+| Mediana | Medianą nelyginiam ir lyginiam elementų skaičiui |
+| Konstruktorius | Ar teisingai apskaičiuojamas galutinis balas (0.4 · 9 + 0.6 · 7 = 7.8) |
+| Kopijavimo konstruktorius | Ar kopija turi tuos pačius duomenis, bet kitą adresą |
+| Priskyrimo operatorius | Ar `c = a` nukopijuoja vardą ir ND |
+| Operatorius `>>` | Ar teisingai nuskaito vardą, ND ir egzaminą iš eilutės |
+| Operatorius `<<` | Ar išvestyje yra pavardė ir galutinis balas |
+| Kietiakas ar vargšiukas | Ar teisingai atskiriami studentai pagal balą 5 |
+
+Visi 8 testai (19 patikrinimų) praėjo:
+
+![Testai](img/v20-testai.png)
+
+Unit testai reikalingi tam, kad pakeitus kodą būtų galima greitai patikrinti, ar niekas nesugedo, neperžiūrint visos programos rankiniu būdu.
