@@ -1,0 +1,10 @@
+PROJECT_NAME     = "Studentu pazymiu programa"
+PROJECT_NUMBER   = v2.0
+OUTPUT_LANGUAGE  = Lithuanian
+OUTPUT_DIRECTORY = doxygen
+INPUT            = .
+FILE_PATTERNS    = *.h *.cpp
+EXCLUDE          = doctest.h testai.cpp
+EXTRACT_ALL      = YES
+GENERATE_HTML    = YES
+GENERATE_LATEX   = NO
